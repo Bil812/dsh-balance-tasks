@@ -9,6 +9,7 @@ DeepSeek Harness 插件：**余额与任务数换算显示**。
 - **当前峰谷档位 + 距切换倒计时**（UTC 峰时段 01:00–04:00、06:00–10:00，即北京时间 9–12、14–18）
 
 点击卡片可立即刷新余额。
+<img width="422" height="201" alt="image" src="https://github.com/user-attachments/assets/9d6baf9f-0273-479e-bc7c-2cb70821edf8" />
 
 ## 安装
 
