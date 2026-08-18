@@ -1,0 +1,10 @@
+# dsh-balance-tasks bundle patch: mounts the balance-tasks plugin into the host
+# composition of a dsh profile. The host half captures per-call usage (wrapping
+# llm/stream), queries the DeepSeek account balance, and exposes
+# GET /api/balance-tasks. The browser half registers a floating card into the
+# frame-wide shell.overlay slot.
+#
+# Install: `dsh plugin --profile web add <this directory>`
+- insert:
+    - id: balance-tasks
+      name: dsh-balance-tasks
