@@ -18,6 +18,12 @@ DeepSeek Harness 插件：**余额与任务数换算显示**。
 dsh plugin --profile web add <本目录>
 ```
 
+或直接从 GitHub 安装：
+
+```sh
+dsh plugin --profile web add github:Bil812/dsh-balance-tasks
+```
+
 重启 `dsh web` 后生效。要求已在 **设置 → 模型** 配置 `DEEPSEEK_API_KEY`（插件复用同一把 Key，通过凭据服务解析，不出本机）。
 
 ## 数据口径
