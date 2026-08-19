@@ -13,6 +13,10 @@
   `remainingTasksForecast` is kept as a compatibility alias with the same value.
 - Card shows one unified count; hover detail shows the price formula inputs
   (next-task price, current context, delta per task, output per task).
+- Peak/off-peak impact on the task count: tasks are spaced `taskMinutesPerTask`
+  (default 10 min) apart and priced by the tier at each task's time of day,
+  so a long horizon cycles through the daily peak/off-peak schedule instead of
+  pricing every task at the tier active when the estimate is viewed.
 - CI: syntax-check workflow; release workflow attaching the plugin tarball to
   GitHub releases.
 
