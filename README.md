@@ -36,6 +36,30 @@ dsh plugin --profile web add github:Bil812/dsh-balance-tasks
 - **当前时段口径**：单价统一取**当前峰谷档位**（峰时按峰价、谷时按谷价，峰价 = 谷价 ×2），模拟期内不轮换——剩余任务数即「以当前峰谷状态继续跑」的估计；
 - 估算仅对 **CNY 余额** 生效；无历史用量时显示「暂无用量记录」。
 
+## 模型显示配置
+
+在 **设置 → 插件 → balance-tasks**（或直接编辑 `$DSH_HOME/settings.yaml` 的 `balance-tasks` 段）配置：
+
+- **`models`**：模型列表，每项含 `model`（模型 id）、`show`（卡片是否显示）、可选 `peak`/`offpeak`（每项 `{ miss, hit, out }`，元/M tokens）。
+- 内置默认：`deepseek-v4-flash`（Flash）、`deepseek-v4-pro`（Pro）、`deepseek-v4-flash-vision-exp`（官方 EXP，与 Flash 同价但**单列统计**）。
+- **隐藏模型**：把对应项的 `show` 设为 `false`。
+- **新增自定义模型**：加一项 `model` + `peak`/`offpeak` 价格，无需改插件代码即会被计价并显示；未配价格的自定义模型不显示（除非已有用量）。
+- 卡片只显示开启的模型，行序按内置顺序在前，其余按配置/用量次序。
+
+示例：
+
+```yaml
+balance-tasks:
+  models:
+    - { model: deepseek-v4-flash, show: true }
+    - { model: deepseek-v4-pro, show: true }
+    - { model: deepseek-v4-flash-vision-exp, show: true }
+    - model: deepseek-v5-xxx
+      show: true
+      peak: { miss: 4.0, hit: 0.15, out: 12.0 }
+      offpeak: { miss: 2.0, hit: 0.08, out: 6.0 }
+```
+
 ## 接口
 
 `GET /api/balance-tasks`（`?refresh=1` 强制重查余额）返回 `{ balance, tier, tierSecondsLeft, stats: { totalSessions, totalCost, overallAvgCostPerTask, overallAvgTokensPerTask, overallRemainingTasks }, perModel: [...] }`；`perModel[].remainingTasks` 为统一口径剩余任务数，`perModel[].avgTokensPerTask`（历史平均 tok/个）、`avgOutputPerTask`（平均输出 tok/个）、`contextTokens`（当前上下文）、`growthPerTask`（平均新增 tok/任务）、`nextTaskCost`（下一任务价格 = delta×miss + ctx×hit + outAvg×out）。

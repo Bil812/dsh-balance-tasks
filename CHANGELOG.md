@@ -21,6 +21,11 @@
   so a restart with an empty in-memory ledger could overwrite the persisted
   history with an empty one, losing all task records ("no usage" after restart).
   Startup still reads the full persisted ledger back automatically.
+- New model + model visibility config: adds `deepseek-v4-flash-vision-exp`
+  (official EXP, priced like Flash but tracked on its own row). A `balance-tasks`
+  settings page controls which models are shown/hidden and lets you add custom
+  models (model id + peak/off-peak prices) without code changes; the card shows
+  only the enabled models, priced by the effective table.
 - CI: syntax-check workflow; release workflow attaching the plugin tarball to
   GitHub releases.
 
