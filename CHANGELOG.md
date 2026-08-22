@@ -16,6 +16,11 @@
 - The estimate is scoped to the current period: every future task is priced at
   the current peak/off-peak tier's unit price (peak = 2x off-peak), so the
   remaining-task count answers "keep running in the current tier state".
+- Persistence fix: the ledger is now written atomically (temp file + rename)
+  and only when dirty — the previous shutdown handler wrote unconditionally,
+  so a restart with an empty in-memory ledger could overwrite the persisted
+  history with an empty one, losing all task records ("no usage" after restart).
+  Startup still reads the full persisted ledger back automatically.
 - CI: syntax-check workflow; release workflow attaching the plugin tarball to
   GitHub releases.
 
